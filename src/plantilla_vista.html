@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Vista previa · Vivienda vacacional en Canarias</title>
+<style>
+/*FUENTES*/
+:root{--fondo:#04161C;--panel:#082A33;--claro:#F7F3EC;--tenue:rgba(247,243,236,.72);--linea:rgba(247,243,236,.14);--ocre:#F0A840;--a:#D98A1F;--b:#0FA3B5;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}body{font:300 16px/1.6 Poppins,system-ui,sans-serif;background:var(--fondo);color:var(--claro)}
+main{max-width:1080px;margin:auto;padding:40px clamp(16px,4vw,48px) 64px}
+.etq{font:400 13px var(--mono);color:var(--ocre)}h1{font-weight:500;font-size:clamp(28px,5vw,46px);line-height:1.15;margin:10px 0 14px;text-wrap:balance}
+h2{font-weight:500;font-size:clamp(20px,3vw,27px);line-height:1.25;margin-bottom:6px;text-wrap:balance}p{max-width:68ch;color:var(--tenue)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px;margin:32px 0;padding:24px 0;border-block:1px solid var(--linea)}
+.kpis b{display:block;font-weight:500;font-size:34px;line-height:1.2}.kpis span{font-size:14px;color:var(--tenue)}
+section{background:var(--panel);border-radius:14px;padding:clamp(18px,3vw,32px);margin-top:28px}
+.graf{margin-top:18px;position:relative}svg{display:block;width:100%;overflow:visible}svg text{font:300 12px Poppins,sans-serif;fill:var(--tenue)}svg .v{fill:var(--claro)}
+select{font:inherit;font-size:15px;background:var(--fondo);color:var(--claro);border:1px solid var(--linea);border-radius:8px;padding:7px 10px;margin:12px 0 0 8px}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-top:14px;color:var(--tenue)}.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+.fuente{font-size:13px;margin-top:16px}.aviso{border-left:3px solid var(--ocre);padding-left:14px;margin-top:16px;font-size:15px}
+#tip{position:fixed;pointer-events:none;background:var(--claro);color:#04161C;border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.45;white-space:pre-line;max-width:260px;display:none;z-index:9}#tip b{font-weight:600;display:block}
+.tabla{overflow:auto;max-height:520px;margin-top:16px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--linea);white-space:nowrap}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{position:sticky;top:0;background:var(--panel);font-weight:500}th button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}td{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--ocre);outline-offset:2px}.barra:hover rect.m,.barra:focus rect.m{filter:brightness(1.2)}.barra{outline-offset:-2px}
+ul{padding-left:20px;color:var(--tenue);font-size:15px}
+</style></head><body><main>
+<div class="etq">hbtdata / vista previa sin publicar</div>
+<h1>¿Dónde volvió a crecer la vivienda vacacional?</h1><p id="intro"></p>
+<div class="kpis" id="kpis"></div>
+<section><h2>Cuántas viviendas vacacionales hay</h2><p>Viviendas disponibles cada mes desde 2019. Las líneas verticales marcan saltos raros en los datos.</p>
+<label>Territorio<select id="terr"></select></label><div class="graf" id="g1"></div><p class="aviso" id="av1"></p><p class="fuente cita"></p></section>
+<section><h2>Dónde crece y dónde baja</h2><p>Los diez municipios que más viviendas ganan y los diez que más pierden en un año.</p>
+<div class="leyenda"><span><i style="background:var(--a)"></i>Gana viviendas</span><span><i style="background:var(--b)"></i>Pierde viviendas</span></div>
+<div class="graf" id="g2"></div><p class="fuente cita"></p></section>
+<section><h2>Se gana más: ¿por precio o por noches?</h2><p>Puntos que aporta cada factor al cambio en el ingreso por vivienda, en un año.</p>
+<div class="leyenda"><span><i style="background:var(--a)"></i>Precio por noche</span><span><i style="background:var(--b)"></i>Noches reservadas</span></div>
+<div class="graf" id="g3"></div><p class="fuente cita"></p></section>
+<section><h2>Todos los municipios analizados</h2><p>Solo los que tienen 100 viviendas o más. Pulsa una cabecera para ordenar.</p><div class="tabla" tabindex="0" id="tabla"></div><p class="fuente cita"></p></section>
+<section><h2>Antes de sacar conclusiones</h2><ul id="avisos"></ul></section>
+</main><div id="tip" role="status"></div>
+<script id="datos" type="application/json">/*DATOS*/</script>
+<script>
+const D=JSON.parse(document.getElementById('datos').textContent),$=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const n=(x,d=0)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}).replace('-','−'),rd=x=>Math.sign(x)*Math.round(Math.abs(x)),sg=(x,d=0)=>(x>0?'+':'')+n(x,d);
+const M='ene feb mar abr may jun jul ago sep oct nov dic'.split(' '),mes=s=>M[+s.slice(5,7)-1]+' '+s.slice(0,4);
+const el=(p,t,a={},x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.append(e);return e};
+const tip=$('tip');function ver(x,y,t,s){tip.replaceChildren();const b=document.createElement('b');b.textContent=t;tip.append(b,s);tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(x+14,innerWidth-r.width-6))+'px';tip.style.top=(y+r.height+18>innerHeight?y-r.height-12:y+14)+'px'}
+const fuera=()=>tip.style.display='none';
+function activa(g,t,s){g.setAttribute('tabindex',0);g.setAttribute('role','img');g.setAttribute('aria-label',t+'. '+s.replace(/\n/g,'. '));g.onpointermove=e=>ver(e.clientX,e.clientY,t,s);g.onpointerleave=g.onblur=fuera;g.onfocus=()=>{const r=g.getBoundingClientRect();ver(r.left+r.width/2,r.top,t,s)}}
+const lienzo=(id,h)=>{const c=$(id);c.replaceChildren();const w=c.clientWidth,s=el(c,'svg',{viewBox:`0 0 ${w} ${h}`,height:h});return[s,w]};
+const F=D.fuente,C=Object.fromEntries(D.cifras.map(c=>[c.cifra,c.valor])),P=D.periodo;
+document.querySelectorAll('.cita').forEach(p=>p.textContent=F.cita);
+$('intro').textContent=`Comparamos ${mes(P.desde)} – ${mes(P.hasta)} con los mismos meses del año anterior.`;
+for(const[v,t]of[[n(C.viviendas),`viviendas de media al mes (${sg(C.var_viviendas,1)}\u00a0%)`],[n(C.ingreso_por_vivienda_mes)+' €',`por vivienda y mes (${sg(C.var_ingreso_por_vivienda,1)}\u00a0%)`],[n(C.ingresos/1e6,1)+' M€',`ingresados en el periodo (${sg(C.var_ingresos,1)}\u00a0%)`],[`${C.municipios_que_crecen} de ${C.municipios_analizados}`,'municipios ganan viviendas']]){const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=v;s.textContent=t;d.append(b,s);$('kpis').append(d)}
+D.avisos.forEach(a=>{const l=document.createElement('li');l.textContent=a;$('avisos').append(l)});
+$('av1').textContent='Ojo con agosto de 2026: el repunte puede ser un cambio en cómo se capturan los datos, no más viviendas. Falta que lo confirme el ISTAC.';
+[...new Set(D.h1.map(r=>r.territorio))].forEach(t=>{const o=document.createElement('option');o.textContent=t;$('terr').append(o)});$('terr').onchange=g1;
+function g1(){const r=D.h1.filter(x=>x.territorio===$('terr').value),H=320,L=52,R=14,T=26,B=28,[s,w]=lienzo('g1',H);
+ const mx=Math.max(...r.map(x=>x.viviendas)),raw=mx/4,p10=10**Math.floor(Math.log10(raw)),paso=[1,2,2.5,5,10].map(k=>k*p10).find(k=>k>=raw),top=Math.ceil(mx/paso)*paso;
+ const X=i=>L+(w-L-R)*i/(r.length-1),Y=v=>H-B-(H-B-T)*v/top;
+ for(let v=0;v<=top;v+=paso){el(s,'line',{x1:L,x2:w-R,y1:Y(v),y2:Y(v),stroke:'var(--linea)'});el(s,'text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},n(v))}
+ r.forEach((x,i)=>{if(x.mes.slice(5,7)==='01'&&(w>560||x.mes[3]%2))el(s,'text',{x:X(i),y:H-6,'text-anchor':'middle'},x.mes.slice(0,4));
+  if(x.salto_en){el(s,'line',{x1:X(i),x2:X(i),y1:T-6,y2:H-B,stroke:'var(--ocre)','stroke-dasharray':'3 4'});el(s,'text',{x:X(i)-3,y:T-12,'text-anchor':x.mes>'2026'?'middle':'end'},w>560?mes(x.mes):x.mes.slice(5,7)+'/'+x.mes.slice(2,4))}});
+ el(s,'path',{d:r.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x.viviendas).toFixed(1)).join(''),fill:'none',stroke:'var(--a)','stroke-width':2,'stroke-linejoin':'round'});
+ const c=el(s,'line',{y1:T,y2:H-B,stroke:'var(--claro)',opacity:0}),q=el(s,'circle',{r:5,fill:'var(--a)',stroke:'var(--panel)','stroke-width':2,opacity:0});let k=r.length-1;
+ const pon=(i,cx,cy)=>{k=i;const x=r[i];for(const[a,b]of[['x1',X(i)],['x2',X(i)],['opacity',.5]])c.setAttribute(a,b);q.setAttribute('cx',X(i));q.setAttribute('cy',Y(x.viviendas));q.setAttribute('opacity',1);const z=s.getBoundingClientRect();ver(cx??z.left+X(i),cy??z.top+Y(x.viviendas),n(x.viviendas)+' viviendas',mes(x.mes)+(x.var_interanual_pct==null?'':`\n${sg(x.var_interanual_pct,1)} % en un año`)+`\n${n(x.ingresos_eur/1e6,1)} M€ de ingresos`)};
+ const no=()=>{fuera();c.setAttribute('opacity',0);q.setAttribute('opacity',0)};
+ s.setAttribute('tabindex',0);s.setAttribute('role','img');s.setAttribute('aria-label','Viviendas disponibles por mes en '+$('terr').value+'. Usa las flechas para recorrerlo.');
+ const h=el(s,'rect',{x:L,y:0,width:w-L-R,height:H,fill:'transparent'});h.onpointermove=e=>pon(Math.max(0,Math.min(r.length-1,Math.round((e.clientX-s.getBoundingClientRect().left-L)/(w-L-R)*(r.length-1)))),e.clientX,e.clientY);h.onpointerleave=no;s.onblur=no;s.onfocus=()=>pon(k);s.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();pon(Math.max(0,Math.min(r.length-1,k+d)))}}}
+const barra=(g,x0,x1,y,h,c)=>{const a=Math.min(x0,x1),w=Math.max(Math.abs(x1-x0),1.5),r=Math.min(4,w),d=x1>=x0?`M${a} ${y}h${w-r}q${r} 0 ${r} ${r}v${h-2*r}q0 ${r} ${-r} ${r}h${-(w-r)}z`:`M${a+w} ${y}h${-(w-r)}q${-r} 0 ${-r} ${r}v${h-2*r}q0 ${r} ${r} ${r}h${w-r}z`;el(g,'path',{d,fill:c})};
+function g2(){const a=D.h2.filter(x=>x.saldo_viviendas>0).slice(0,10),b=D.h2.filter(x=>x.saldo_viviendas<0).slice(-10),r=[...a,...b],h=28,H=r.length*h+12,[s,w]=lienzo('g2',H),L=w>600?210:150,m=w>600?96:46;
+ const lo=Math.min(...r.map(x=>x.saldo_viviendas)),hi=Math.max(...r.map(x=>x.saldo_viviendas)),X=v=>L+m+(w-L-2*m)*(v-lo)/(hi-lo);
+ r.forEach((x,i)=>{const y=i*h+(i>=a.length?12:0),g=el(s,'g',{class:'barra'}),v=x.saldo_viviendas;el(g,'rect',{x:0,y,width:w,height:h,fill:'transparent'});
+  let t=x.municipio;if(w<=600&&t.length>19)t=t.slice(0,18)+'…';el(g,'text',{x:L-8,y:y+19,'text-anchor':'end',class:'v'},t);barra(g,X(0),X(v),y+6,16,v>0?'var(--a)':'var(--b)');
+  el(g,'text',{x:X(v)+(v>0?6:-6),y:y+19,'text-anchor':v>0?'start':'end',class:'v'},sg(rd(v))+(w>600?` (${sg(x.var_viviendas_pct,1)}\u00a0%)`:''));
+  activa(g,x.municipio,`${sg(rd(v))} viviendas (${sg(x.var_viviendas_pct,1)} %)\nIngreso por vivienda: ${sg(x.var_ingreso_vivienda_pct,1)} %\n${n(x.ingreso_vivienda_mes_eur)} € al mes`)});
+ el(s,'line',{x1:X(0),x2:X(0),y1:0,y2:H,stroke:'var(--tenue)'})}
+function g3(){const r=D.h3.filter(x=>x.nivel!=='municipio'),h=54,H=r.length*h,[s,w]=lienzo('g3',H),L=w>600?130:104,m=44,V=r.flatMap(x=>[x.aporte_precio_pp,x.aporte_noches_pp]),lo=Math.min(0,...V),hi=Math.max(...V),X=v=>L+m+(w-L-2*m)*(v-lo)/(hi-lo);
+ r.forEach((x,i)=>{const y=i*h,g=el(s,'g',{class:'barra'});el(g,'rect',{x:0,y,width:w,height:h,fill:'transparent'});el(g,'text',{x:L-8,y:y+22,'text-anchor':'end',class:'v'},x.territorio);el(g,'text',{x:L-8,y:y+38,'text-anchor':'end'},sg(x.var_ingreso_vivienda_pct,1)+' %');
+  [[x.aporte_precio_pp,'var(--a)',7],[x.aporte_noches_pp,'var(--b)',25]].forEach(([v,c,d])=>{barra(g,X(0),X(v),y+d,16,c);el(g,'text',{x:X(v)+(v>=0?6:-6),y:y+d+12,'text-anchor':v>=0?'start':'end',class:'v'},sg(v,1))});
+  activa(g,x.territorio,`Ingreso por vivienda: ${sg(x.var_ingreso_vivienda_pct,1)} %\nPrecio: ${sg(x.aporte_precio_pp,1)} puntos\nNoches: ${sg(x.aporte_noches_pp,1)} puntos`)});
+ el(s,'line',{x1:X(0),x2:X(0),y1:0,y2:H,stroke:'var(--tenue)'})}
+const K=[['municipio','Municipio'],['isla','Isla'],['viviendas','Viviendas',v=>n(v)],['var_viviendas_pct','Cambio',v=>sg(v,1)+' %'],['ingreso_vivienda_mes_eur','€ por vivienda y mes',v=>n(v)],['var_ingreso_vivienda_pct','Cambio en ingreso',v=>sg(v,1)+' %']];let ord='viviendas',dir=-1;
+function tabla(){const t=document.createElement('table'),h=t.createTHead().insertRow(),b=t.createTBody();K.forEach(([k,l])=>{const c=document.createElement('th'),q=document.createElement('button');q.textContent=l+(ord===k?(dir<0?' ↓':' ↑'):'');if(ord===k)c.setAttribute('aria-sort',dir<0?'descending':'ascending');q.onclick=()=>{dir=ord===k?-dir:(k==='municipio'||k==='isla'?1:-1);ord=k;tabla()};c.append(q);h.append(c)});
+ [...D.h2].sort((x,y)=>dir*(typeof x[ord]==='string'?x[ord].localeCompare(y[ord],'es'):x[ord]-y[ord])).forEach(x=>{const f=b.insertRow();K.forEach(([k,,z])=>f.insertCell().textContent=z?z(x[k]):x[k])});$('tabla').replaceChildren(t)}
+function todo(){g1();g2();g3()}tabla();todo();let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;todo()}});addEventListener('scroll',fuera,{passive:true});document.fonts.ready.then(todo);
+</script></body></html>

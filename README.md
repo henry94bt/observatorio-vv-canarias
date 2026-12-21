@@ -57,6 +57,7 @@ Operación `C00065A` (Encuesta de Alojamiento Turístico), que incluye la Estad�
 - `src/ingesta.py`: API a `data/raw/`, un CSV por versión.
 - `src/construir.py`: ejecuta el modelo, las pruebas y la exportación.
 - `sql/modelo/`, `sql/pruebas/`, `sql/hallazgos/`, `sql/exploracion/`.
+- `src/vista_previa.py`: página local con gráficos en `vista-previa/index.html`; no se publica.
 - `referencia/saltos_conocidos.csv`: saltos de la serie, anotados a mano.
 - `exportado/`: lo que consumen la web y los gráficos.
 - `docs/decisiones-sql.md`: el porqué de cada decisión.
