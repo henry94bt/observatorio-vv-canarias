@@ -1,0 +1,50 @@
+# Actualiza exportado/ con cada publicación del ISTAC.
+# El ISTAC publica entre los días 16 y 22 de cada mes, sin fecha fija: se mira a
+# diario del 17 al 28 y solo hay commit si cambian los datos. Si falla una
+# prueba, no se sube nada, queda la última versión buena y GitHub avisa.
+name: Actualizar datos
+
+on:
+  schedule:
+    - cron: '37 9 17-28 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Descargar del ISTAC
+        run: python src/ingesta.py
+
+      - name: Modelo, pruebas y exportación
+        run: python src/construir.py
+
+      - name: Guardar si hay cambios
+        run: |
+          git add exportado
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          hasta=$(python -c "import json; print(json.load(open('exportado/fuente.json', encoding='utf-8'))['datos_hasta'])")
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore: datos del ISTAC hasta $hasta"
+          git push
