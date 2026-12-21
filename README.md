@@ -48,7 +48,7 @@ Operación `C00065A` (Encuesta de Alojamiento Turístico), que incluye la Estad�
 1. **«Disponible» no es «anunciada».** Es la vivienda reservada al menos una vez en el mes o en el anterior. Si baja la demanda, baja la «oferta».
 2. **Salto en octubre de 2025.** La estancia media sube un 31 % en un mes, en los 63 municipios con 100 viviendas o más. No se compara nada de antes con nada de después en noches o precio.
 3. **Mayo-agosto de 2026 está revisado.** La v1.30 subió las viviendas entre un 7 % y un 15 %.
-4. **Salto en agosto de 2026.** Las viviendas suben un 9,6 % en un mes y en 55 de 57 municipios; entre 2022 y 2025 subían en torno al 1 %. Parece captura de datos, no mercado. Sin confirmar con el ISTAC.
+4. **Salto en agosto de 2026.** Las viviendas suben un 9,6 % en un mes y en 55 de 57 municipios; entre 2022 y 2025 subían en torno al 1 %, aunque de 2019 a 2021 subieron entre un 6 % y un 7 %. Puede ser captura de datos y no mercado. Sin confirmar con el ISTAC.
 5. **Ingresos en miles de euros.** Hasta la v1.34 los valores venían en euros aunque la etiqueta decía miles.
 6. **Euros corrientes.** No se ha descontado la inflación.
 

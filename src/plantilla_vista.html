@@ -20,20 +20,32 @@ select{font:inherit;font-size:15px;background:var(--fondo);color:var(--claro);bo
 th{position:sticky;top:0;background:var(--panel);font-weight:500}th button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}td{font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid var(--ocre);outline-offset:2px}.barra:hover rect.m,.barra:focus rect.m{filter:brightness(1.2)}.barra{outline-offset:-2px}
 ul{padding-left:20px;color:var(--tenue);font-size:15px}
+select.grande{display:block;width:100%;max-width:420px;font-size:18px;padding:11px 12px;margin:14px 0 20px}
+#frase{font-size:clamp(20px,3vw,27px);line-height:1.4;color:var(--claro);max-width:34em;text-wrap:pretty}#frase b{font-weight:500;color:var(--ocre)}#porque{margin-top:12px}.sep{margin-top:12px}#g4{margin-bottom:18px}
+summary{cursor:pointer;margin-top:28px;padding:16px 20px;border:1px solid var(--linea);border-radius:14px;font-weight:500}
 </style></head><body><main>
 <div class="etq">hbtdata / vista previa sin publicar</div>
-<h1>¿Dónde volvió a crecer la vivienda vacacional?</h1><p id="intro"></p>
+<h1 id="titular"></h1><p id="intro"></p>
 <div class="kpis" id="kpis"></div>
-<section><h2>Cuántas viviendas vacacionales hay</h2><p>Viviendas disponibles cada mes desde 2019. Las líneas verticales marcan saltos raros en los datos.</p>
-<label>Territorio<select id="terr"></select></label><div class="graf" id="g1"></div><p class="aviso" id="av1"></p><p class="fuente cita"></p></section>
+<section><h2><label for="muni">¿Qué pasa en tu municipio?</label></h2><select id="muni" class="grande"></select>
+<div aria-live="polite"><p id="frase"></p><p id="porque"></p></div><p class="fuente cita"></p></section>
 <section><h2>Dónde crece y dónde baja</h2><p>Los diez municipios que más viviendas ganan y los diez que más pierden en un año.</p>
 <div class="leyenda"><span><i style="background:var(--a)"></i>Gana viviendas</span><span><i style="background:var(--b)"></i>Pierde viviendas</span></div>
 <div class="graf" id="g2"></div><p class="fuente cita"></p></section>
+<section><h2>El dato que no me creí</h2>
+<p>En agosto de 2026 las viviendas disponibles subieron de golpe, y en casi todos los municipios a la vez. Contado tal cual, parecía el regreso del crecimiento.</p>
+<p class="sep">Lo comparé con el mismo mes de otros años. Entre 2022 y 2025 el cambio de julio a agosto rondaba el 1 %. Solo entre 2019 y 2021 hubo subidas parecidas, aunque menores.</p>
+<div class="graf" id="g4"></div>
+<p>Puede ser real o puede que cambiara la forma de capturar los datos. No está confirmado, así que no digo que la vivienda vacacional vuelva a crecer. Quién sube más que quién es más fiable: un cambio de captura afectaría a todos de forma parecida.</p><p class="fuente cita"></p></section>
+<details id="mas"><summary>Ver más datos</summary>
+<section><h2>Cuántas viviendas vacacionales hay</h2><p>Viviendas disponibles cada mes desde 2019. Las líneas verticales marcan saltos raros en los datos.</p>
+<label>Territorio<select id="terr"></select></label><div class="graf" id="g1"></div><p class="aviso" id="av1"></p><p class="fuente cita"></p></section>
 <section><h2>Se gana más: ¿por precio o por noches?</h2><p>Puntos que aporta cada factor al cambio en el ingreso por vivienda, en un año.</p>
 <div class="leyenda"><span><i style="background:var(--a)"></i>Precio por noche</span><span><i style="background:var(--b)"></i>Noches reservadas</span></div>
 <div class="graf" id="g3"></div><p class="fuente cita"></p></section>
 <section><h2>Todos los municipios analizados</h2><p>Solo los que tienen 100 viviendas o más. Pulsa una cabecera para ordenar.</p><div class="tabla" tabindex="0" id="tabla"></div><p class="fuente cita"></p></section>
 <section><h2>Antes de sacar conclusiones</h2><ul id="avisos"></ul></section>
+</details>
 </main><div id="tip" role="status"></div>
 <script id="datos" type="application/json">/*DATOS*/</script>
 <script>
@@ -47,7 +59,9 @@ function activa(g,t,s){g.setAttribute('tabindex',0);g.setAttribute('role','img')
 const lienzo=(id,h)=>{const c=$(id);c.replaceChildren();const w=c.clientWidth,s=el(c,'svg',{viewBox:`0 0 ${w} ${h}`,height:h});return[s,w]};
 const F=D.fuente,C=Object.fromEntries(D.cifras.map(c=>[c.cifra,c.valor])),P=D.periodo;
 document.querySelectorAll('.cita').forEach(p=>p.textContent=F.cita);
-$('intro').textContent=`Comparamos ${mes(P.desde)} – ${mes(P.hasta)} con los mismos meses del año anterior.`;
+const vv=C.var_viviendas,vi=C.var_ingreso_por_vivienda,of=Math.abs(vv)<1?'No hay más vivienda vacacional':vv>0?'Hay más vivienda vacacional':'Hay menos vivienda vacacional';
+$('titular').textContent=of+(vi>1?(vv>=1?' y cada una ingresa más':', pero cada una ingresa más'):vi<-1?(vv>=1?', pero cada una ingresa menos':' y cada una ingresa menos'):' y cada una ingresa casi lo mismo');
+$('intro').textContent=`En Canarias. Comparamos ${mes(P.desde)} – ${mes(P.hasta)} con los mismos meses del año anterior.`;
 for(const[v,t]of[[n(C.viviendas),`viviendas de media al mes (${sg(C.var_viviendas,1)}\u00a0%)`],[n(C.ingreso_por_vivienda_mes)+' €',`por vivienda y mes (${sg(C.var_ingreso_por_vivienda,1)}\u00a0%)`],[n(C.ingresos/1e6,1)+' M€',`ingresados en el periodo (${sg(C.var_ingresos,1)}\u00a0%)`],[`${C.municipios_que_crecen} de ${C.municipios_analizados}`,'municipios ganan viviendas']]){const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=v;s.textContent=t;d.append(b,s);$('kpis').append(d)}
 D.avisos.forEach(a=>{const l=document.createElement('li');l.textContent=a;$('avisos').append(l)});
 $('av1').textContent='Ojo con agosto de 2026: el repunte puede ser un cambio en cómo se capturan los datos, no más viviendas. Falta que lo confirme el ISTAC.';
@@ -80,5 +94,17 @@ function g3(){const r=D.h3.filter(x=>x.nivel!=='municipio'),h=54,H=r.length*h,[s
 const K=[['municipio','Municipio'],['isla','Isla'],['viviendas','Viviendas',v=>n(v)],['var_viviendas_pct','Cambio',v=>sg(v,1)+' %'],['ingreso_vivienda_mes_eur','€ por vivienda y mes',v=>n(v)],['var_ingreso_vivienda_pct','Cambio en ingreso',v=>sg(v,1)+' %']];let ord='viviendas',dir=-1;
 function tabla(){const t=document.createElement('table'),h=t.createTHead().insertRow(),b=t.createTBody();K.forEach(([k,l])=>{const c=document.createElement('th'),q=document.createElement('button');q.textContent=l+(ord===k?(dir<0?' ↓':' ↑'):'');if(ord===k)c.setAttribute('aria-sort',dir<0?'descending':'ascending');q.onclick=()=>{dir=ord===k?-dir:(k==='municipio'||k==='isla'?1:-1);ord=k;tabla()};c.append(q);h.append(c)});
  [...D.h2].sort((x,y)=>dir*(typeof x[ord]==='string'?x[ord].localeCompare(y[ord],'es'):x[ord]-y[ord])).forEach(x=>{const f=b.insertRow();K.forEach(([k,,z])=>f.insertCell().textContent=z?z(x[k]):x[k])});$('tabla').replaceChildren(t)}
-function todo(){g1();g2();g3()}tabla();todo();let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;todo()}});addEventListener('scroll',fuera,{passive:true});document.fonts.ready.then(todo);
+const mun=Object.fromEntries(D.h2.map(x=>[x.municipio_id,x])),fac=Object.fromEntries(D.h3.map(x=>[x.territorio_id,x]));
+[...new Set(D.municipios.map(m=>m.isla))].sort((a,b)=>a.localeCompare(b,'es')).forEach(i=>{const g=document.createElement('optgroup');g.label=i;D.municipios.filter(m=>m.isla===i).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es')).forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.nombre;g.append(o)});$('muni').append(g)});
+$('muni').value='35016';$('muni').onchange=ficha;
+function ficha(){const id=$('muni').value,x=mun[id],f=$('frase'),nom=D.municipios.find(m=>m.id===id).nombre;f.replaceChildren();$('porque').textContent='';const b=s=>{const e=document.createElement('b');e.textContent=s;return e};
+ if(!x){f.textContent=`${nom} no llega a 100 viviendas vacacionales en alguno de los años que comparo.`;$('porque').textContent='Con tan pocas, unas pocas casas cambian mucho el porcentaje y el dato engaña.';return}
+ const s=rd(x.saldo_viviendas),g=x.var_ingreso_vivienda_pct,z=fac[id];
+ f.append(`En ${nom} hay `,b(n(x.viviendas)+' viviendas vacacionales'),s?`, ${n(Math.abs(s))} ${s>0?'más':'menos'} que hace un año. `:', las mismas que hace un año. ','Cada una ingresa de media ',b(n(x.ingreso_vivienda_mes_eur)+' € al mes'),Math.abs(g)<1?', casi lo mismo que entonces.':`, un ${n(Math.abs(g),1)}\u00a0% ${g>0?'más':'menos'}.`);
+ const pr=z.aporte_precio_pp,no=z.aporte_noches_pp,q=[];
+ if(Math.abs(g)>=1){const up=g>0,A=up?pr:-pr,B=up?no:-no;q.push(A>0&&B<0?(up?'Se gana más por el precio, aunque se reservan menos noches.':'Se gana menos por el precio, aunque se reservan más noches.'):B>0&&A<0?(up?'Se gana más porque se reservan más noches, aunque el precio baja.':'Se gana menos porque se reservan menos noches, aunque el precio sube.'):A>2*B?'La diferencia de ingresos viene sobre todo del precio por noche.':B>2*A?'La diferencia de ingresos viene sobre todo de las noches reservadas.':'La diferencia de ingresos viene tanto del precio como de las noches reservadas.')}
+ if(!x.tendencia_firme)q.push('Ojo: el cambio en el número de viviendas es pequeño y no se mantiene mirando solo el último mes.');$('porque').textContent=q.join(' ')}
+function g4(){const c=D.h1.filter(x=>x.territorio==='Canarias'),v=Object.fromEntries(c.map(x=>[x.mes.slice(0,7),x.viviendas])),r=[];for(let a=2019;a<=2026;a++)r.push([a,100*(v[a+'-08']/v[a+'-07']-1)]);const h=30,[s,w]=lienzo('g4',r.length*h),L=52,mx=Math.max(...r.map(x=>x[1])),X=q=>L+(w-L-70)*q/mx;
+ r.forEach(([a,q],i)=>{const g=el(s,'g',{class:'barra'}),y=i*h;el(g,'rect',{x:0,y,width:w,height:h,fill:'transparent'});el(g,'text',{x:L-10,y:y+20,'text-anchor':'end',class:'v'},a);barra(g,L,X(q),y+7,16,a===2026?'var(--a)':'#6F8A90');el(g,'text',{x:X(q)+7,y:y+20,class:'v'},sg(q,1)+'\u00a0%');activa(g,'Agosto de '+a,`${sg(q,1)}\u00a0% respecto a julio\nDe ${n(v[a+'-07'])} a ${n(v[a+'-08'])} viviendas`)})}
+function todo(){g2();g4();if($('mas').open){g1();g3()}}ficha();$('mas').ontoggle=todo;tabla();todo();let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;todo()}});addEventListener('scroll',fuera,{passive:true});document.fonts.ready.then(todo);
 </script></body></html>
