@@ -64,7 +64,7 @@ $('titular').textContent=of+(vi>1?(vv>=1?' y cada una ingresa más':', pero cada
 $('intro').textContent=`En Canarias. Comparamos ${mes(P.desde)} – ${mes(P.hasta)} con los mismos meses del año anterior.`;
 for(const[v,t]of[[n(C.viviendas),`viviendas de media al mes (${sg(C.var_viviendas,1)}\u00a0%)`],[n(C.ingreso_por_vivienda_mes)+' €',`por vivienda y mes (${sg(C.var_ingreso_por_vivienda,1)}\u00a0%)`],[n(C.ingresos/1e6,1)+' M€',`ingresados en el periodo (${sg(C.var_ingresos,1)}\u00a0%)`],[`${C.municipios_que_crecen} de ${C.municipios_analizados}`,'municipios ganan viviendas']]){const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=v;s.textContent=t;d.append(b,s);$('kpis').append(d)}
 D.avisos.forEach(a=>{const l=document.createElement('li');l.textContent=a;$('avisos').append(l)});
-$('av1').textContent='Ojo con agosto de 2026: el repunte puede ser un cambio en cómo se capturan los datos, no más viviendas. Falta que lo confirme el ISTAC.';
+$('av1').textContent='Ojo con agosto de 2026: el repunte puede ser un cambio en cómo se capturan los datos, no más viviendas. No está confirmado.';
 [...new Set(D.h1.map(r=>r.territorio))].forEach(t=>{const o=document.createElement('option');o.textContent=t;$('terr').append(o)});$('terr').onchange=g1;
 function g1(){const r=D.h1.filter(x=>x.territorio===$('terr').value),H=320,L=52,R=14,T=26,B=28,[s,w]=lienzo('g1',H);
  const mx=Math.max(...r.map(x=>x.viviendas)),raw=mx/4,p10=10**Math.floor(Math.log10(raw)),paso=[1,2,2.5,5,10].map(k=>k*p10).find(k=>k>=raw),top=Math.ceil(mx/paso)*paso;

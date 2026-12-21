@@ -48,6 +48,13 @@
       "filas": 67,
       "csv": "h3_precio_o_noches.csv",
       "json": "h3_precio_o_noches.json"
+    },
+    {
+      "id": "municipios",
+      "titulo": "Los 88 municipios y si se pueden comparar",
+      "filas": 88,
+      "csv": "municipios.csv",
+      "json": "municipios.json"
     }
   ]
 }

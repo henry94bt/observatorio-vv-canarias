@@ -25,6 +25,7 @@ Cada consulta de `sql/hallazgos/` genera un CSV y un JSON con el mismo nombre en
 | `h2_donde_crece` | ¿Dónde crece y dónde baja, y se gana más? Por municipio |
 | `h3_precio_o_noches` | ¿La mejora sale del precio o de las noches? Canarias, islas y municipios |
 | `cifras_clave` | Los números para titulares y textos |
+| `municipios` | Los 88 municipios y si llegan al mínimo para compararlos |
 
 El JSON lleva dentro el periodo, la fuente con su fecha, la descripción de cada columna y los avisos. El CSV lleva solo los datos: al publicarlo, acompáñalo de `fuente.json`.
 
@@ -61,4 +62,4 @@ Operación `C00065A` (Encuesta de Alojamiento Turístico), que incluye la Estad�
 - `referencia/saltos_conocidos.csv`: saltos de la serie, anotados a mano.
 - `exportado/`: lo que consumen la web y los gráficos.
 - `docs/decisiones-sql.md`: el porqué de cada decisión.
-- `docs/consulta-istac.md`: borrador de consulta sobre los saltos.
+
