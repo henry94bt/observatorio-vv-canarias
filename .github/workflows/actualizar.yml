@@ -1,4 +1,5 @@
-# Actualiza exportado/ con cada publicación del ISTAC.
+# Actualiza exportado/ con cada publicación del ISTAC y guarda en historico/ la
+# foto mensual del registro (la primera del mes; las demás no cambian nada).
 # El ISTAC publica entre los días 16 y 22 de cada mes, sin fecha fija: se mira a
 # diario del 17 al 28 y solo hay commit si cambian los datos. Si falla una
 # prueba, no se sube nada, queda la última versión buena y GitHub avisa.
@@ -30,15 +31,17 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Descargar del ISTAC
-        run: python src/ingesta.py
+      - run: pip install -e . --no-deps
 
-      - name: Modelo, pruebas y exportación
-        run: python src/construir.py
+      - name: Bronze (descarga)
+        run: python -m observatorio_vv ingesta
+
+      - name: Silver, gold, pruebas y exportación
+        run: python -m observatorio_vv construir
 
       - name: Guardar si hay cambios
         run: |
-          git add exportado
+          git add exportado historico
           if git diff --cached --quiet; then
             echo "Sin cambios"
             exit 0
@@ -46,5 +49,5 @@ jobs:
           hasta=$(python -c "import json; print(json.load(open('exportado/fuente.json', encoding='utf-8'))['datos_hasta'])")
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "chore: datos del ISTAC hasta $hasta"
+          git commit -m "chore: datos hasta $hasta"
           git push
