@@ -1,5 +1,8 @@
 .venv/
 __pycache__/
-data/raw/
-data/*.duckdb
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+# Los originales no se suben: el registro lleva direcciones. Su huella queda en historico/.
+data/
 vista-previa/

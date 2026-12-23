@@ -55,6 +55,41 @@
       "filas": 88,
       "csv": "municipios.csv",
       "json": "municipios.json"
+    },
+    {
+      "id": "r1_registro_municipios",
+      "titulo": "Viviendas vacacionales inscritas en el registro, por municipio",
+      "filas": 88,
+      "csv": "r1_registro_municipios.csv",
+      "json": "r1_registro_municipios.json"
+    },
+    {
+      "id": "r2_concentracion",
+      "titulo": "Concentración territorial de las viviendas inscritas",
+      "filas": 8,
+      "csv": "r2_concentracion.csv",
+      "json": "r2_concentracion.json"
+    },
+    {
+      "id": "r3_plazas_por_isla",
+      "titulo": "Plazas de vivienda vacacional y plazas de hoteles y apartamentos, por isla",
+      "filas": 8,
+      "csv": "r3_plazas_por_isla.csv",
+      "json": "r3_plazas_por_isla.json"
+    },
+    {
+      "id": "r4_relaciones",
+      "titulo": "Relación entre vivienda inscrita, población y plazas turísticas",
+      "filas": 2,
+      "csv": "r4_relaciones.csv",
+      "json": "r4_relaciones.json"
+    },
+    {
+      "id": "r5_calidad_registro",
+      "titulo": "Calidad del registro en la última foto",
+      "filas": 9,
+      "csv": "r5_calidad_registro.csv",
+      "json": "r5_calidad_registro.json"
     }
   ]
 }

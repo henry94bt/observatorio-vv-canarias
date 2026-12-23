@@ -1,0 +1,58 @@
+{
+  "id": "r2_concentracion",
+  "titulo": "Concentración territorial de las viviendas inscritas",
+  "pregunta": "¿Está repartida la vivienda vacacional o se concentra en pocos municipios?",
+  "periodo": {
+    "fecha": "2026-12-23"
+  },
+  "fuentes": [
+    {
+      "organismo": "Gobierno de Canarias, Consejería de Turismo y Empleo",
+      "estadistica": "Registro General Turístico: viviendas vacacionales inscritas",
+      "cita": "Fuente: Gobierno de Canarias, Registro General Turístico, a 23/12/2026. Elaboración propia.",
+      "datos_a": "2026-12-23",
+      "condiciones_de_uso": "https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso",
+      "url": "https://datos.canarias.es/catalogos/general/dataset/establecimientos-extrahoteleros-de-tipologia-vivienda-vacacional-inscritos-en-el-registro"
+    },
+    {
+      "organismo": "Instituto Canario de Estadística (ISTAC)",
+      "estadistica": "Población según padrones",
+      "cita": "Fuente: ISTAC, Población según padrones, año 2026, actualizado el 10/12/2026. Elaboración propia.",
+      "condiciones_de_uso": "https://www.gobiernodecanarias.org/istac/aviso_legal.html",
+      "datasets": [
+        {
+          "id": "C00025A_000002",
+          "version": "1.5",
+          "actualizado": "2026-12-10",
+          "url": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00025A_000002/1.5"
+        }
+      ]
+    }
+  ],
+  "avisos": [
+    "«Inscrita» no es «disponible», «anunciada» ni «ocupada»: una vivienda puede estar en el registro y no alquilarse.",
+    "El registro es la foto de un día y no trae fechas de alta: con una sola foto no se puede hablar de evolución."
+  ],
+  "columnas": {
+    "nivel": "canarias o isla",
+    "territorio": "Nombre del territorio",
+    "municipios": "Municipios que tiene",
+    "inscritas": "Viviendas inscritas",
+    "inscritas_por_1000_hab": "Viviendas inscritas por cada 1.000 habitantes",
+    "municipio_principal": "Municipio con más viviendas inscritas",
+    "cuota_principal_pct": "Parte de ese municipio, en %",
+    "cuota_tres_pct": "Parte de los tres primeros, en %",
+    "hhi": "Índice de Herfindahl-Hirschman, de 0 (repartido) a 10.000 (todo en uno)",
+    "hhi_reparto_igual": "El mismo índice si todos los municipios tuvieran las mismas"
+  },
+  "datos": [
+    {"nivel": "canarias", "territorio": "Canarias", "municipios": 88, "inscritas": 71706, "inscritas_por_1000_hab": 31.6, "municipio_principal": "Arona", "cuota_principal_pct": 9.5, "cuota_tres_pct": 24.9, "hhi": 424, "hhi_reparto_igual": 114},
+    {"nivel": "isla", "territorio": "Tenerife", "municipios": 31, "inscritas": 30366, "inscritas_por_1000_hab": 31.3, "municipio_principal": "Arona", "cuota_principal_pct": 22.4, "cuota_tres_pct": 49.5, "hhi": 1130, "hhi_reparto_igual": 323},
+    {"nivel": "isla", "territorio": "Gran Canaria", "municipios": 21, "inscritas": 16500, "inscritas_por_1000_hab": 18.8, "municipio_principal": "Las Palmas de Gran Canaria", "cuota_principal_pct": 28.7, "cuota_tres_pct": 75.8, "hhi": 2037, "hhi_reparto_igual": 476},
+    {"nivel": "isla", "territorio": "Lanzarote", "municipios": 7, "inscritas": 10828, "inscritas_por_1000_hab": 63.8, "municipio_principal": "Yaiza", "cuota_principal_pct": 28.3, "cuota_tres_pct": 75.3, "hhi": 2112, "hhi_reparto_igual": 1429},
+    {"nivel": "isla", "territorio": "Fuerteventura", "municipios": 6, "inscritas": 9768, "inscritas_por_1000_hab": 74.2, "municipio_principal": "La Oliva", "cuota_principal_pct": 52.5, "cuota_tres_pct": 85.5, "hhi": 3404, "hhi_reparto_igual": 1667},
+    {"nivel": "isla", "territorio": "La Palma", "municipios": 14, "inscritas": 2253, "inscritas_por_1000_hab": 26.0, "municipio_principal": "Los Llanos de Aridane", "cuota_principal_pct": 28.9, "cuota_tres_pct": 51.0, "hhi": 1393, "hhi_reparto_igual": 714},
+    {"nivel": "isla", "territorio": "La Gomera", "municipios": 6, "inscritas": 1307, "inscritas_por_1000_hab": 58.4, "municipio_principal": "Valle Gran Rey", "cuota_principal_pct": 44.1, "cuota_tres_pct": 76.5, "hhi": 2685, "hhi_reparto_igual": 1667},
+    {"nivel": "isla", "territorio": "El Hierro", "municipios": 3, "inscritas": 684, "inscritas_por_1000_hab": 56.1, "municipio_principal": "Valverde", "cuota_principal_pct": 35.2, "cuota_tres_pct": 100.0, "hhi": 3343, "hhi_reparto_igual": 3333}
+  ]
+}

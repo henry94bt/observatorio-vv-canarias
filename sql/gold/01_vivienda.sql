@@ -1,4 +1,4 @@
--- MODELO: una dimensión y una tabla de hechos.
+-- GOLD: la dimensión de territorios y los hechos de vivienda vacacional.
 
 CREATE OR REPLACE TABLE dim_territorio AS
 SELECT

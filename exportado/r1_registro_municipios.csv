@@ -1,0 +1,89 @@
+municipio_id,municipio,isla,inscritas,plazas_inscritas,cuota_pct,habitantes,inscritas_por_1000_hab,con_reservas
+38006,Arona,Tenerife,6806,25594,9.49,89534,76.0,4646
+38001,Adeje,Tenerife,5902,25063,8.23,49753,118.6,4149
+35014,La Oliva,Fuerteventura,5130,22283,7.15,30500,168.2,3499
+35016,Las Palmas de Gran Canaria,Gran Canaria,4735,19676,6.6,384340,12.3,2262
+35019,San Bartolomé de Tirajana,Gran Canaria,4697,19560,6.55,54520,86.2,3496
+35012,Mogán,Gran Canaria,3067,12176,4.28,21337,143.7,1830
+35034,Yaiza,Lanzarote,3059,14886,4.27,19436,157.4,2098
+35028,Tías,Lanzarote,2918,12543,4.07,21754,134.1,2028
+38038,Santa Cruz de Tenerife,Tenerife,2310,10425,3.22,212301,10.9,880
+35024,Teguise,Lanzarote,2173,9862,3.03,24366,89.2,1631
+38028,Puerto de la Cruz,Tenerife,2045,7227,2.85,31198,65.5,1056
+38017,Granadilla de Abona,Tenerife,1967,8587,2.74,60286,32.6,1165
+35015,Pájara,Fuerteventura,1664,6116,2.32,21887,76.0,1105
+35003,Antigua,Fuerteventura,1561,6767,2.18,14497,107.7,1009
+38040,Santiago del Teide,Tenerife,1557,6491,2.17,12962,120.1,1020
+38035,San Miguel de Abona,Tenerife,1486,6155,2.07,24789,59.9,971
+35004,Arrecife,Lanzarote,1184,5026,1.65,71537,16.6,505
+38023,San Cristóbal de La Laguna,Tenerife,1107,4681,1.54,162146,6.8,525
+38019,Guía de Isora,Tenerife,891,4003,1.24,22947,38.8,586
+38022,Icod de los Vinos,Tenerife,782,3526,1.09,24710,31.6,509
+38005,Arico,Tenerife,781,3537,1.09,9753,80.1,458
+35017,Puerto del Rosario,Fuerteventura,770,3415,1.07,46813,16.4,304
+35026,Telde,Gran Canaria,756,3721,1.05,104900,7.2,401
+38024,Los Llanos de Aridane,La Palma,652,2339,0.91,20856,31.3,460
+38011,Candelaria,Tenerife,646,2822,0.9,29326,22.0,338
+35010,Haría,Lanzarote,601,2799,0.84,5685,105.7,513
+35030,Tuineje,Fuerteventura,600,2806,0.84,17184,34.9,350
+38049,Valle Gran Rey,La Gomera,577,1815,0.8,4817,119.8,372
+35022,Santa Lucía de Tirajana,Gran Canaria,547,2551,0.76,79777,6.9,200
+35002,Agüimes,Gran Canaria,538,2495,0.75,34471,15.6,272
+35018,San Bartolomé,Lanzarote,523,2421,0.73,19781,26.4,358
+38020,Güímar,Tenerife,491,2109,0.68,22121,22.2,231
+38043,Tacoronte,Tenerife,449,2043,0.63,24797,18.1,298
+38032,El Rosario,Tenerife,442,2270,0.62,18124,24.4,227
+38026,La Orotava,Tenerife,424,2137,0.59,42627,9.9,300
+38039,Santa Úrsula,Tenerife,412,1935,0.57,15560,26.5,149
+35029,Tinajo,Lanzarote,370,1898,0.52,7045,52.5,251
+38031,Los Realejos,Tenerife,367,1686,0.51,38134,9.6,262
+35009,Gáldar,Gran Canaria,320,1569,0.45,25062,12.8,160
+35001,Agaete,Gran Canaria,280,1572,0.39,5719,49.0,256
+38037,Santa Cruz de La Palma,La Palma,270,1107,0.38,15713,17.2,218
+38036,San Sebastián de La Gomera,La Gomera,253,956,0.35,9509,26.6,130
+38048,Valverde,El Hierro,241,907,0.34,5371,44.9,197
+38013,Frontera,El Hierro,232,918,0.32,4773,48.6,154
+38015,Garachico,Tenerife,231,1083,0.32,4871,47.4,194
+38027,El Paso,La Palma,228,949,0.32,8332,27.4,193
+38045,Tazacorte,La Palma,228,861,0.32,4542,50.2,145
+38025,La Matanza de Acentejo,Tenerife,219,970,0.31,9010,24.3,148
+38901,El Pinar de El Hierro,El Hierro,211,693,0.29,2046,103.1,140
+35006,Arucas,Gran Canaria,205,1087,0.29,39330,5.2,104
+38009,Breña Baja,La Palma,186,671,0.26,6227,29.9,164
+38047,Tijarafe,La Palma,184,717,0.26,2730,67.4,262
+35011,Ingenio,Gran Canaria,174,848,0.24,33039,5.3,96
+38021,Hermigua,La Gomera,170,640,0.24,1979,85.9,129
+35021,Santa Brígida,Gran Canaria,167,1020,0.23,18729,8.9,101
+38041,El Sauzal,Tenerife,163,864,0.23,9340,17.5,106
+35033,Vega de San Mateo,Gran Canaria,156,889,0.22,7933,19.7,111
+35020,La Aldea de San Nicolás,Gran Canaria,148,647,0.21,7394,20.0,97
+38042,Los Silos,Tenerife,134,580,0.19,4788,28.0,97
+35031,Valsequillo de Gran Canaria,Gran Canaria,124,693,0.17,9887,12.5,50
+35013,Moya,Gran Canaria,123,705,0.17,8018,15.3,100
+35027,Teror,Gran Canaria,122,720,0.17,13295,9.2,70
+38050,Vallehermoso,La Gomera,122,492,0.17,2869,42.5,137
+35023,Santa María de Guía de Gran Canaria,Gran Canaria,112,614,0.16,14498,7.7,75
+38003,Alajeró,La Gomera,112,391,0.16,2109,53.1,74
+38010,Buenavista del Norte,Tenerife,106,493,0.15,4700,22.6,93
+35025,Tejeda,Gran Canaria,104,464,0.15,1801,57.7,111
+38018,La Guancha,Tenerife,103,475,0.14,5687,18.1,61
+38053,Villa de Mazo,La Palma,96,374,0.13,5262,18.2,108
+38012,Fasnia,Tenerife,89,399,0.12,3231,27.5,74
+38029,Puntagorda,La Palma,88,307,0.12,2291,38.4,107
+38014,Fuencaliente de La Palma,La Palma,87,287,0.12,1935,45.0,92
+38046,Tegueste,Tenerife,83,387,0.12,11452,7.2,52
+38051,La Victoria de Acentejo,Tenerife,77,389,0.11,9452,8.1,33
+38034,San Juan de la Rambla,Tenerife,76,347,0.11,5043,15.1,55
+38052,Vilaflor de Chasna,Tenerife,76,497,0.11,1985,38.3,38
+38004,Arafo,Tenerife,75,379,0.1,6098,12.3,47
+38002,Agulo,La Gomera,73,292,0.1,1083,67.4,53
+38044,El Tanque,Tenerife,69,330,0.1,2838,24.3,39
+38030,Puntallana,La Palma,66,292,0.09,2762,23.9,49
+38008,Breña Alta,La Palma,58,237,0.08,7609,7.6,73
+35008,Firgas,Gran Canaria,50,347,0.07,7884,6.3,37
+38016,Garafía,La Palma,49,168,0.07,2036,24.1,59
+35032,Valleseco,Gran Canaria,46,249,0.06,3750,12.3,26
+38033,San Andrés y Sauces,La Palma,44,165,0.06,4389,10.0,42
+35007,Betancuria,Fuerteventura,43,206,0.06,824,52.2,30
+35005,Artenara,Gran Canaria,29,122,0.04,1009,28.7,28
+38007,Barlovento,La Palma,17,62,0.02,2134,8.0,20

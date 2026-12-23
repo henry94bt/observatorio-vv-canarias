@@ -1,7 +1,8 @@
 """Vista previa local: exportado/*.json -> vista-previa/index.html (no se publica).
 
-Uso: python src/vista_previa.py [carpeta de fuentes woff2]
+Uso: python herramientas/vista_previa.py [carpeta de fuentes woff2]
 """
+
 import base64
 import csv
 import json
@@ -18,9 +19,11 @@ def cargar(nombre):
 
 def fuentes():
     css = ""
-    for familia, archivo, peso in (("Poppins", "poppins-latin-300-normal", 300),
-                                   ("Poppins", "poppins-latin-500-normal", 500),
-                                   ("JetBrains Mono", "jetbrains-mono-latin-400-normal", 400)):
+    for familia, archivo, peso in (
+        ("Poppins", "poppins-latin-300-normal", 300),
+        ("Poppins", "poppins-latin-500-normal", 500),
+        ("JetBrains Mono", "jetbrains-mono-latin-400-normal", 400),
+    ):
         f = FUENTES / f"{archivo}.woff2"
         if f.exists():  # sin la fuente, el navegador usa la del sistema
             b = base64.b64encode(f.read_bytes()).decode()
@@ -30,19 +33,31 @@ def fuentes():
 
 def municipios():
     """Los 88, también los que se quedan fuera del análisis: el buscador lo explica."""
-    with open(RAIZ / "data" / "raw" / "territorios.csv", encoding="utf-8") as f:
+    with (RAIZ / "data" / "bronze" / "istac" / "territorios.csv").open(encoding="utf-8") as f:
         t = list(csv.DictReader(f))
     islas = {x["territorio_id"]: x["nombre"] for x in t if x["granularidad"] == "ISLANDS"}
-    return [{"id": x["territorio_id"], "nombre": x["nombre"], "isla": islas[x["padre_id"]]}
-            for x in t if x["granularidad"] == "MUNICIPALITIES"]
+    return [
+        {"id": x["territorio_id"], "nombre": x["nombre"], "isla": islas[x["padre_id"]]}
+        for x in t
+        if x["granularidad"] == "MUNICIPALITIES"
+    ]
 
 
 h1, h2, h3, cifras = map(cargar, ("h1_evolucion", "h2_donde_crece", "h3_precio_o_noches", "cifras_clave"))
-datos = {"h1": h1["datos"], "h2": h2["datos"], "h3": h3["datos"], "cifras": cifras["datos"],
-         "fuente": h2["fuente"], "periodo": h2["periodo"], "avisos": h1["avisos"], "municipios": municipios()}
-html = (RAIZ / "src" / "plantilla_vista.html").read_text(encoding="utf-8")
+datos = {
+    "h1": h1["datos"],
+    "h2": h2["datos"],
+    "h3": h3["datos"],
+    "cifras": cifras["datos"],
+    "fuente": h2["fuente"],
+    "periodo": h2["periodo"],
+    "avisos": h1["avisos"],
+    "municipios": municipios(),
+}
+html = (RAIZ / "herramientas" / "plantilla_vista.html").read_text(encoding="utf-8")
 html = html.replace("/*FUENTES*/", fuentes()).replace(
-    "/*DATOS*/", json.dumps(datos, ensure_ascii=False).replace("</", "<\\/"))
+    "/*DATOS*/", json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
+)
 destino = RAIZ / "vista-previa" / "index.html"
 destino.parent.mkdir(exist_ok=True)
 destino.write_text(html, encoding="utf-8")

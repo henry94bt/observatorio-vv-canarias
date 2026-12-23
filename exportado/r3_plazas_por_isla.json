@@ -1,0 +1,60 @@
+{
+  "id": "r3_plazas_por_isla",
+  "titulo": "Plazas de vivienda vacacional y plazas de hoteles y apartamentos, por isla",
+  "pregunta": "¿Cuánto pesa la vivienda vacacional al lado del alojamiento turístico tradicional?",
+  "periodo": {
+    "fecha": "2026-12-23"
+  },
+  "fuentes": [
+    {
+      "organismo": "Gobierno de Canarias, Consejería de Turismo y Empleo",
+      "estadistica": "Registro General Turístico: viviendas vacacionales inscritas",
+      "cita": "Fuente: Gobierno de Canarias, Registro General Turístico, a 23/12/2026. Elaboración propia.",
+      "datos_a": "2026-12-23",
+      "condiciones_de_uso": "https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso",
+      "url": "https://datos.canarias.es/catalogos/general/dataset/establecimientos-extrahoteleros-de-tipologia-vivienda-vacacional-inscritos-en-el-registro"
+    },
+    {
+      "organismo": "Instituto Canario de Estadística (ISTAC)",
+      "estadistica": "Encuesta de Alojamiento Turístico",
+      "cita": "Fuente: ISTAC, Encuesta de Alojamiento Turístico, media de 12 meses hasta noviembre de 2026, actualizado el 16/12/2026. Elaboración propia.",
+      "condiciones_de_uso": "https://www.gobiernodecanarias.org/istac/aviso_legal.html",
+      "datasets": [
+        {
+          "id": "C00065A_000001",
+          "version": "1.74",
+          "actualizado": "2026-12-16",
+          "url": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000001/1.74"
+        },
+        {
+          "id": "C00065A_000002",
+          "version": "1.74",
+          "actualizado": "2026-12-16",
+          "url": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000002/1.74"
+        }
+      ]
+    }
+  ],
+  "avisos": [
+    "«Inscrita» no es «disponible», «anunciada» ni «ocupada»: una vivienda puede estar en el registro y no alquilarse.",
+    "El registro es la foto de un día y no trae fechas de alta: con una sola foto no se puede hablar de evolución.",
+    "Las plazas de vivienda vacacional son las declaradas; las de hoteles y apartamentos, solo las de establecimientos abiertos."
+  ],
+  "columnas": {
+    "territorio": "Isla o Canarias",
+    "plazas_vv": "Plazas declaradas por las viviendas inscritas",
+    "plazas_hotel": "Plazas en hoteles abiertos, media de los últimos 12 meses",
+    "plazas_apartamento": "Plazas en apartamentos abiertos, media de los últimos 12 meses",
+    "vv_por_100_regladas": "Plazas de vivienda vacacional por cada 100 de hotel y apartamento (calculado)"
+  },
+  "datos": [
+    {"territorio": "Canarias", "plazas_vv": 305877, "plazas_hotel": 262853, "plazas_apartamento": 109658, "vv_por_100_regladas": 82.1},
+    {"territorio": "Tenerife", "plazas_vv": 127484, "plazas_hotel": 92347, "plazas_apartamento": 36593, "vv_por_100_regladas": 98.9},
+    {"territorio": "Gran Canaria", "plazas_vv": 71725, "plazas_hotel": 71056, "plazas_apartamento": 37187, "vv_por_100_regladas": 66.3},
+    {"territorio": "Lanzarote", "plazas_vv": 49435, "plazas_hotel": 42691, "plazas_apartamento": 21429, "vv_por_100_regladas": 77.1},
+    {"territorio": "Fuerteventura", "plazas_vv": 41593, "plazas_hotel": 50135, "plazas_apartamento": 9636, "vv_por_100_regladas": 69.6},
+    {"territorio": "La Palma", "plazas_vv": 8536, "plazas_hotel": 4252, "plazas_apartamento": 2170, "vv_por_100_regladas": 132.9},
+    {"territorio": "La Gomera", "plazas_vv": 4586, "plazas_hotel": 2047, "plazas_apartamento": 2213, "vv_por_100_regladas": 107.6},
+    {"territorio": "El Hierro", "plazas_vv": 2518, "plazas_hotel": 325, "plazas_apartamento": 430, "vv_por_100_regladas": 333.5}
+  ]
+}

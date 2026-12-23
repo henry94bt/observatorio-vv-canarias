@@ -1,8 +1,8 @@
--- COMPARATIVA: los dos últimos meses frente a los mismos de años anteriores.
+-- GOLD, comparativa: los dos últimos meses frente a los mismos de años anteriores.
 
 CREATE OR REPLACE TABLE ref_saltos AS
 SELECT mes::DATE AS mes, medida, aviso
-FROM read_csv('referencia/saltos_conocidos.csv', header = true, all_varchar = true);
+FROM read_csv(getvariable('raiz') || '/referencia/saltos_conocidos.csv', header = true, all_varchar = true);
 
 -- La ventana se mueve sola con cada publicación: nada de fechas a mano.
 -- Dos meses: uno solo es ruidoso, y tres cruzarían el salto de octubre de 2025.
