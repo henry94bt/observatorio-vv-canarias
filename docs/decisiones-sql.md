@@ -4,7 +4,7 @@ Para defender el proyecto en una entrevista. Cada una dice qué se hizo, por qu�
 
 ## Modelo
 
-**Capas.** `modelo/01` lee y tipa, `02` construye las tablas, `03` compara periodos y `hallazgos/` responde preguntas. Si cambia la API, se toca un archivo.
+**Capas.** `silver/` lee, tipa y limpia, `gold/` construye las tablas y compara periodos, y `hallazgos/` responde preguntas. Si cambia la API, se toca un archivo.
 
 **`CAST` y no `TRY_CAST`.** Un valor raro rompe la carga. Con `TRY_CAST` se volvería nulo y nadie se enteraría.
 
