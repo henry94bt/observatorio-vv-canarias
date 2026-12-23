@@ -1,0 +1,10 @@
+comprobacion,filas,pct,tratamiento
+Filas del archivo original,71793,100.0,Punto de partida
+Identificador repetido,87,0.12,Se cuenta una vez
+Identificador mal formado,6,0.01,Se conserva: no se puede deduplicar
+"Sin coordenadas (0,0)",23784,33.13,No afecta: se trabaja por municipio
+Coordenadas fuera de Canarias,63,0.09,No afecta: se trabaja por municipio
+Cero plazas,12,0.02,Cuenta como vivienda y suma cero plazas
+Más de 20 plazas,149,0.21,Se conserva sin corregir
+Isla que no es la del municipio,3,0.0,Manda el municipio
+Viviendas tras la limpieza,71706,99.88,Base del análisis

@@ -1,0 +1,67 @@
+{
+  "id": "r4_relaciones",
+  "titulo": "Relación entre vivienda inscrita, población y plazas turísticas",
+  "pregunta": "¿Los municipios con más vivienda vacacional por habitante son también los más turísticos o los que más crecen?",
+  "periodo": {
+    "fecha": "2026-12-23"
+  },
+  "fuentes": [
+    {
+      "organismo": "Gobierno de Canarias, Consejería de Turismo y Empleo",
+      "estadistica": "Registro General Turístico: viviendas vacacionales inscritas",
+      "cita": "Fuente: Gobierno de Canarias, Registro General Turístico, a 23/12/2026. Elaboración propia.",
+      "datos_a": "2026-12-23",
+      "condiciones_de_uso": "https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso",
+      "url": "https://datos.canarias.es/catalogos/general/dataset/establecimientos-extrahoteleros-de-tipologia-vivienda-vacacional-inscritos-en-el-registro"
+    },
+    {
+      "organismo": "Instituto Canario de Estadística (ISTAC)",
+      "estadistica": "Población según padrones",
+      "cita": "Fuente: ISTAC, Población según padrones, año 2026, actualizado el 10/12/2026. Elaboración propia.",
+      "condiciones_de_uso": "https://www.gobiernodecanarias.org/istac/aviso_legal.html",
+      "datasets": [
+        {
+          "id": "C00025A_000002",
+          "version": "1.5",
+          "actualizado": "2026-12-10",
+          "url": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00025A_000002/1.5"
+        }
+      ]
+    },
+    {
+      "organismo": "Instituto Canario de Estadística (ISTAC)",
+      "estadistica": "Encuesta de Alojamiento Turístico",
+      "cita": "Fuente: ISTAC, Encuesta de Alojamiento Turístico, media de 12 meses hasta noviembre de 2026, actualizado el 16/12/2026. Elaboración propia.",
+      "condiciones_de_uso": "https://www.gobiernodecanarias.org/istac/aviso_legal.html",
+      "datasets": [
+        {
+          "id": "C00065A_000001",
+          "version": "1.74",
+          "actualizado": "2026-12-16",
+          "url": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000001/1.74"
+        },
+        {
+          "id": "C00065A_000002",
+          "version": "1.74",
+          "actualizado": "2026-12-16",
+          "url": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000002/1.74"
+        }
+      ]
+    }
+  ],
+  "avisos": [
+    "«Inscrita» no es «disponible», «anunciada» ni «ocupada»: una vivienda puede estar en el registro y no alquilarse.",
+    "El registro es la foto de un día y no trae fechas de alta: con una sola foto no se puede hablar de evolución.",
+    "Las plazas de vivienda vacacional son las declaradas; las de hoteles y apartamentos, solo las de establecimientos abiertos."
+  ],
+  "columnas": {
+    "comparacion": "Con qué se compara la vivienda inscrita por 1.000 habitantes",
+    "municipios": "Municipios con los dos datos",
+    "spearman": "Correlación de rangos, de -1 a 1",
+    "cobertura": "Qué municipios faltan y por qué"
+  },
+  "datos": [
+    {"comparacion": "plazas de hotel y apartamento por 1.000 habitantes", "municipios": 21, "spearman": 0.68, "cobertura": "Solo municipios con dato en los dos tipos: faltan los poco turísticos y los confidenciales"},
+    {"comparacion": "crecimiento de la población en cinco años, en %", "municipios": 88, "spearman": 0.23, "cobertura": "Los 88 municipios"}
+  ]
+}

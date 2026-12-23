@@ -1,0 +1,37 @@
+{
+  "id": "r5_calidad_registro",
+  "titulo": "Calidad del registro en la última foto",
+  "pregunta": "¿Qué problemas trae el registro y qué se hizo con ellos?",
+  "periodo": {
+    "fecha": "2026-12-23"
+  },
+  "fuente": {
+    "organismo": "Gobierno de Canarias, Consejería de Turismo y Empleo",
+    "estadistica": "Registro General Turístico: viviendas vacacionales inscritas",
+    "cita": "Fuente: Gobierno de Canarias, Registro General Turístico, a 23/12/2026. Elaboración propia.",
+    "datos_a": "2026-12-23",
+    "condiciones_de_uso": "https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso",
+    "url": "https://datos.canarias.es/catalogos/general/dataset/establecimientos-extrahoteleros-de-tipologia-vivienda-vacacional-inscritos-en-el-registro"
+  },
+  "avisos": [
+    "«Inscrita» no es «disponible», «anunciada» ni «ocupada»: una vivienda puede estar en el registro y no alquilarse.",
+    "El registro es la foto de un día y no trae fechas de alta: con una sola foto no se puede hablar de evolución."
+  ],
+  "columnas": {
+    "comprobacion": "Qué se comprueba",
+    "filas": "Filas afectadas",
+    "pct": "Sobre el total de filas del archivo, en %",
+    "tratamiento": "Qué se hace con ellas"
+  },
+  "datos": [
+    {"comprobacion": "Filas del archivo original", "filas": 71793, "pct": 100.0, "tratamiento": "Punto de partida"},
+    {"comprobacion": "Identificador repetido", "filas": 87, "pct": 0.12, "tratamiento": "Se cuenta una vez"},
+    {"comprobacion": "Identificador mal formado", "filas": 6, "pct": 0.01, "tratamiento": "Se conserva: no se puede deduplicar"},
+    {"comprobacion": "Sin coordenadas (0,0)", "filas": 23784, "pct": 33.13, "tratamiento": "No afecta: se trabaja por municipio"},
+    {"comprobacion": "Coordenadas fuera de Canarias", "filas": 63, "pct": 0.09, "tratamiento": "No afecta: se trabaja por municipio"},
+    {"comprobacion": "Cero plazas", "filas": 12, "pct": 0.02, "tratamiento": "Cuenta como vivienda y suma cero plazas"},
+    {"comprobacion": "Más de 20 plazas", "filas": 149, "pct": 0.21, "tratamiento": "Se conserva sin corregir"},
+    {"comprobacion": "Isla que no es la del municipio", "filas": 3, "pct": 0.0, "tratamiento": "Manda el municipio"},
+    {"comprobacion": "Viviendas tras la limpieza", "filas": 71706, "pct": 99.88, "tratamiento": "Base del análisis"}
+  ]
+}

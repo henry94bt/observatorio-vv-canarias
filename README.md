@@ -1,65 +1,122 @@
-# Observatorio de la vivienda vacacional en Canarias
+# Canary Islands holiday-rental observatory
 
-¿Dónde volvió a crecer la vivienda vacacional, y se gana más o solo hay más oferta?
+Where are holiday rentals concentrated in the Canary Islands, are they growing again, and do they earn more or is there just more supply? This project answers with official open data, a Bronze/Silver/Gold pipeline in DuckDB and SQL, and checks that stop publication when the data looks wrong.
 
-**Estado:** modelo, pruebas y exportación listos. La web y los gráficos van aparte.
-**Datos:** la fecha y la versión vigentes están en `exportado/fuente.json`.
+**[See the published analysis](https://hbtdata.es/datos/vivienda-vacacional/)** (in Spanish)
 
-## Ejecutar
+![Registered holiday rentals per 1,000 inhabitants, top 12 municipalities](docs/img/registered-per-1000.png)
 
+## Problem statement
+
+Public debate mixes three different things: homes that are *registered*, homes that are *available*, and homes that are *occupied*. Two public bodies measure them separately, with different municipality names and codes, and with breaks in the series. This project puts them side by side without confusing them.
+
+## Results
+
+Register as of 23 December 2026; bookings up to November 2026. The [`exportado/`](exportado) files hold the current figures.
+
+- **71,706 registered homes.** Eight of the 88 municipalities hold half of them.
+- **La Oliva (Fuerteventura) has the highest density:** 168 registered homes per 1,000 inhabitants, against 32 in the Canary Islands as a whole.
+- **Holiday rentals declare 82 places for every 100 in open hotels and apartments.** In La Palma, La Gomera and El Hierro they declare more than hotels and apartments together.
+- **Supply is flat and each home earns more.** In October and November 2026 there were 0.6 % fewer homes with recent bookings than a year earlier, and revenue per home was 11.0 % higher, in current euros.
+- **Density goes with hotel supply.** Spearman 0.68, but only across the 21 municipalities with complete data. It is an association, not a cause.
+
+![Holiday rentals with recent bookings, monthly since 2019](docs/img/available-homes.png)
+
+## Data sources
+
+| Source | Used for | Type |
+|---|---|---|
+| [ISTAC](https://datos.canarias.es/api/estadisticas/), experimental holiday-rental statistics | Homes with bookings, nights, revenue | Official statistic |
+| [General Tourism Register](https://datos.canarias.es/catalogos/general/dataset/establecimientos-extrahoteleros-de-tipologia-vivienda-vacacional-inscritos-en-el-registro), Gobierno de Canarias | Registered homes and places | Official register |
+| ISTAC, population | Homes per 1,000 inhabitants | Official statistic |
+| ISTAC, Tourist Accommodation Survey | Hotel and apartment places | Official statistic |
+
+All four download automatically. Granularity, frequency and limits of each one: [data dictionary](docs/data-dictionary.md).
+
+## Tech stack
+
+Python 3.12+, DuckDB, SQL, pytest, Ruff and GitHub Actions. Matplotlib only for the charts above.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[ISTAC API] --> E[(Bronze)]
+  B[Tourism register] --> E
+  E --> F[(Silver)] --> G[(Gold)] --> Q{12 SQL checks}
+  Q -- pass --> X[CSV + JSON]
+  Q -- fail --> S[Nothing is published]
 ```
+
+Layers, lineage and the reason for each decision: [docs/arquitectura.md](docs/arquitectura.md).
+
+## Data workflow
+
+1. **Bronze.** Downloads the originals untouched and records URL, version, dates and SHA-256.
+2. **Silver.** Sets types, maps names to official codes, removes duplicate registrations and drops names and addresses.
+3. **Gold.** Builds the fact tables, the territory dimension and the indicators.
+4. **Checks.** Each file in `sql/pruebas/` is a query that must return no rows.
+5. **Export.** Each query in `sql/hallazgos/` becomes a CSV and a self-described JSON.
+
+A monthly GitHub Actions job repeats all of it and commits only if something changed.
+
+## Key features
+
+- **Catches breaks in the series.** An unexplained jump across municipalities blocks publication until someone reviews it.
+- **Catches unit changes.** Revenue switched from euros to thousands once; the check compares it with a second official dataset.
+- **Builds a history the source does not keep.** The register only shows today, so one snapshot per month is stored.
+- **Splits revenue growth into price and nights**, with no unexplained remainder (LMDI decomposition).
+- **Handles real data problems:** 87 repeated identifiers, 23,784 homes at coordinates 0,0 and one municipality with a different code in each dataset. See [`r5_calidad_registro.csv`](exportado/r5_calidad_registro.csv).
+
+## Installation and execution
+
+```bash
+git clone https://github.com/henry94bt/observatorio-vv-canarias.git
+cd observatorio-vv-canarias
 python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python src\ingesta.py
-.venv\Scripts\python src\construir.py              # modelo, pruebas y exportación
-.venv\Scripts\python src\construir.py --explorar   # además, el informe de calidad
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+pip install -e . --no-deps
+
+python -m observatorio_vv todo     # download, build, check and export
+pytest                             # offline, with synthetic data
 ```
 
-## Hallazgos y sus datos
+The download is about 50 MB. The database is created at `data/vv.duckdb`; try it with the [example queries](docs/example-queries.sql).
 
-Cada consulta de `sql/hallazgos/` genera un CSV y un JSON con el mismo nombre en `exportado/`.
+Running it on another day downloads that day's register, but the snapshot already stored for a month does not change.
 
-| Consulta | Responde a |
-|---|---|
-| `h1_evolucion` | ¿Volvió a crecer en Canarias? Serie mensual de Canarias e islas desde 2019 |
-| `h2_donde_crece` | ¿Dónde crece y dónde baja, y se gana más? Por municipio |
-| `h3_precio_o_noches` | ¿La mejora sale del precio o de las noches? Canarias, islas y municipios |
-| `cifras_clave` | Los números para titulares y textos |
-| `municipios` | Los 88 municipios y si llegan al mínimo para compararlos |
+## Project structure
 
-El JSON lleva dentro el periodo, la fuente con su fecha, la descripción de cada columna y los avisos. El CSV lleva solo los datos: al publicarlo, acompáñalo de `fuente.json`.
+```
+src/observatorio_vv/   sources, ingestion, build, export and command line
+sql/silver, sql/gold   transformations
+sql/pruebas            data checks
+sql/hallazgos          one query per finding
+sql/exploracion        data profiling
+referencia/            known breaks and municipality aliases, reviewed by hand
+historico/             monthly register snapshots and their lineage
+exportado/             published results
+tests/                 pytest, with a small synthetic archipelago
+docs/                  architecture, data dictionary, SQL decisions
+```
 
-**Para citar:** usa `cita` o `cita_corta` de `fuente.json`. El ISTAC obliga a nombrar la fuente y la fecha de actualización, y prohíbe dar a entender que apoya el trabajo.
+Code comments and column names are in Spanish.
 
-**Para añadir un hallazgo:** crea un `.sql` en `sql/hallazgos/` con una sola consulta y las etiquetas `@titulo`, `@pregunta`, `@periodo` y una `@columna` por columna. No hay que tocar Python.
+## Limitations
 
-## Actualización
+- **Registered is not active.** In nine municipalities there are more homes with bookings than registered ones. The data does not say why.
+- **No past for the register.** Its evolution can only be studied from December 2026 onwards.
+- **Two unconfirmed breaks** in the ISTAC series, in October 2025 and August 2026. They are listed in [`saltos_conocidos.csv`](referencia/saltos_conocidos.csv) and shown with the results.
+- **Current euros.** Inflation is not discounted.
+- **Municipal hotel data is partial**, because of statistical confidentiality.
 
-`.github/workflows/actualizar.yml` mira a diario del 17 al 28 de cada mes y guarda los cambios. Si falla `05_saltos_nuevos`, revisa el mes: si el salto es del ISTAC, apúntalo en `referencia/saltos_conocidos.csv`.
+## Future improvements
 
-## Fuente
+- Evolution of the register, once there are enough snapshots.
+- Revenue in constant euros.
+- Housing stock per municipality, to measure holiday rentals against homes and not only against people.
 
-Operación `C00065A` (Encuesta de Alojamiento Turístico), que incluye la Estadística Experimental de Vivienda Vacacional:
+## Licence and attribution
 
-- `C00065A_000061`: viviendas, plazas, reservas, estancia media e ingresos.
-- `C00065A_000062`: tarifa media diaria (ADR) por tamaño de la vivienda.
-
-## Antes de citar una cifra
-
-1. **«Disponible» no es «anunciada».** Es la vivienda reservada al menos una vez en el mes o en el anterior. Si baja la demanda, baja la «oferta».
-2. **Salto en octubre de 2025.** La estancia media sube un 31 % en un mes, en los 63 municipios con 100 viviendas o más. No se compara nada de antes con nada de después en noches o precio.
-3. **Mayo-agosto de 2026 está revisado.** La v1.30 subió las viviendas entre un 7 % y un 15 %.
-4. **Salto en agosto de 2026.** Las viviendas suben un 9,6 % en un mes y en 55 de 57 municipios; entre 2022 y 2025 subían en torno al 1 %, aunque de 2019 a 2021 subieron entre un 6 % y un 7 %. Puede ser captura de datos y no mercado. Sin confirmar con el ISTAC.
-5. **Ingresos en miles de euros.** Hasta la v1.34 los valores venían en euros aunque la etiqueta decía miles.
-6. **Euros corrientes.** No se ha descontado la inflación.
-
-## Estructura
-
-- `src/ingesta.py`: API a `data/raw/`, un CSV por versión.
-- `src/construir.py`: ejecuta el modelo, las pruebas y la exportación.
-- `sql/modelo/`, `sql/pruebas/`, `sql/hallazgos/`, `sql/exploracion/`.
-- `src/vista_previa.py`: página local con gráficos en `vista-previa/index.html`; no se publica.
-- `referencia/saltos_conocidos.csv`: saltos de la serie, anotados a mano.
-- `exportado/`: lo que consumen la web y los gráficos.
-- `docs/decisiones-sql.md`: el porqué de cada decisión.
-
+Code under the [MIT licence](LICENSE). Data: Instituto Canario de Estadística (ISTAC) and Gobierno de Canarias, under their [own](https://www.gobiernodecanarias.org/istac/aviso_legal.html) [terms](https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso). Neither takes part in this project or endorses it.
